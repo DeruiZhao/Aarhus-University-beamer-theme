@@ -2,6 +2,7 @@
 
 % Required packages
 \RequirePackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
 \usetikzlibrary{calc}
 \RequirePackage{graphicx}
 \RequirePackage{colorAarhus}
@@ -10,12 +11,21 @@
 \RequirePackage{colortbl}
 \RequirePackage{hyperref}
 \RequirePackage{amsmath}
+\RequirePackage{amssymb}
 \RequirePackage[perpage,para,symbol*,multiple,norule]{footmisc}
 \RequirePackage[style=nature,citestyle=numeric-comp,sorting=none,hyperref=true,maxcitenames=2]{biblatex}
 \RequirePackage{xurl}
 \RequirePackage{caption}
-\RequirePackage{booktabs}
+\RequirePackage{subcaption}
 \RequirePackage{nicematrix}
+\RequirePackage{physics}
+\RequirePackage{nicefrac}
+\RequirePackage{longtable}
+\RequirePackage{booktabs}
+\RequirePackage{cancel}
+\RequirePackage{pifont}
+\RequirePackage{multirow}
+\RequirePackage{ragged2e}
 
 % Color
 \setbeamercolor{title}{fg=blue}
@@ -35,11 +45,29 @@
 \setbeamercolor{block title}{bg=darkBlue,fg=white}
 
 % Font
-\RequirePackage[osf]{libertinus}
-\RequirePackage{helvet}
-\RequirePackage{sourcecodepro}
-\RequirePackage[euler-digits]{eulervm}
-\RequirePackage[T1]{fontenc}
+% \RequirePackage[osf]{libertinus}
+% \RequirePackage{helvet}
+% \RequirePackage{sourcecodepro}
+% \RequirePackage[euler-digits]{eulervm}
+% \RequirePackage[T1]{fontenc}
+
+% \RequirePackage[T1]{fontenc}
+\RequirePackage{fontspec}
+% \RequirePackage[osf]{libertinus}
+\setmainfont[Numbers=OldStyle]{Libertinus Serif}
+% \RequirePackage[euler-digits, OT1]{eulervm}
+\RequirePackage{unicode-math}
+\setmathfont{NotoSansMath-Regular}[Path=fonts/]
+\setmonofont[Scale=0.8, Numbers=OldStyle]{Source Code Pro}
+\setsansfont{AUPassata}[Path=fonts/,
+    UprightFont = *_Rg,
+    BoldFont = *_Bold,
+    LightFont = *_Light,
+    ItalicFont = *_RgOblique,
+    BoldItalicFont = *_BoldOblique,
+    LightItalicFont = *_LightOblique
+]
+
 \usefonttheme{professionalfonts}
 
 \setbeamerfont{title}{
@@ -87,7 +115,7 @@
 }
 
 % Paragraph spacing
-\setlength{\parskip}{\baselineskip}
+\setlength{\parskip}{.25\baselineskip}
 
 % Frame title
 \setbeamertemplate{frametitle}{
@@ -110,10 +138,11 @@
         };
     \end{tikzpicture}
 
-    \begin{tabular}{p{0.7\textwidth}}
-        \usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle          \\
+    \begin{tabular}{p{0.8\textwidth}}
+        \RaggedRight
+        \usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle          \\ \\
         \usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle \\
-        \\
+        \\ \\ \\
         \usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor       \\
         \usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate
     \end{tabular}
@@ -159,19 +188,44 @@
 
 \setcounter{tocdepth}{2}
 
+% Outline page
+\newcommand{\outline}{
+    \begin{frame}
+        \frametitle{Outline}
+        \begin{minipage}[\textheight]{\textwidth}
+            \begin{columns}
+                \begin{column}{.8\textwidth}
+                    \tableofcontents[hideothersubsections, sections=1-6]
+                \end{column}
+
+                \begin{column}{.2\textwidth}
+                    \tableofcontents[hideothersubsections, sections=7-12]
+                \end{column}
+            \end{columns}
+        \end{minipage}
+
+        \begin{tikzpicture}[remember picture, overlay, shift={(current page.east)}]
+            \node [anchor=center, opacity=0.5] at (0,0){
+                \includegraphics[height=.86\paperheight]{images/AU_SEGL/BLUE/ausegl_blaa.png}
+            };
+        \end{tikzpicture}
+    \end{frame}
+}
+
+% Section pages
 \AtBeginSection[]
 {
     \begingroup
     \begin{frame}
-        \frametitle{Contents}
+        \frametitle{Outline}
         \hypersetup{hidelinks}
-        \begin{minipage}[.8\textheight]{.75\textwidth}
+        \begin{minipage}[\textheight]{\textwidth}
             \begin{columns}
-                \begin{column}{.45\textwidth}
+                \begin{column}{.8\textwidth}
                     \tableofcontents[currentsection, hideothersubsections, sections=1-6]
                 \end{column}
 
-                \begin{column}{.45\textwidth}
+                \begin{column}{.2\textwidth}
                     \tableofcontents[currentsection, hideothersubsections, sections=7-12]
                 \end{column}
             \end{columns}
@@ -244,20 +298,39 @@
     justification=centering,
     singlelinecheck=false,
 }
-% \captionsetup[figure]{aboveskip=-0.5em, belowskip=-1em}
 
-\setlength{\floatsep}{.5em plus .5em minus .3em}
-\setlength{\textfloatsep}{.5em plus .5em minus .3em}
-\setlength{\intextsep}{.5em plus .5em minus .3em}
+\captionsetup[subfigure]{
+    % labelformat=simple,
+    % labelsep=colon,
+    font={tiny, color=grey},
+    labelfont=bf,
+    justification=centering,
+    singlelinecheck=false,
+}
+
+\setlength{\floatsep}{.5em plus .5em minus .5em}
+\setlength{\textfloatsep}{.5em plus .5em minus .5em}
+\setlength{\intextsep}{.5em plus .5em minus .5em}
 \setlength{\abovecaptionskip}{.5em plus .5em minus .5em}
 \setlength{\belowcaptionskip}{.5em plus .5em minus .5em}
 
 % Cite Configuration
+% \DeclareCiteCommand{\cite}
+% {\usebibmacro{prenote}}
+% {\usebibmacro{citeindex}\textcolor{blue}{[\bibhyperref{\printfield{labelnumber}}]}}
+% {\multicitedelim}
+% {\usebibmacro{postnote}}
+
 \DeclareCiteCommand{\cite}
-{\usebibmacro{prenote}}
-{\usebibmacro{citeindex}\textcolor{blue}{[\bibhyperref{\printfield{labelnumber}}]}}
-{\multicitedelim}
-{\usebibmacro{postnote}}
+{\usebibmacro{prenote}\textcolor{blue}{[}}
+{\usebibmacro{citeindex}\bibhyperref{\printnames{labelname}}\setunit{\addcomma\space}\bibhyperref{\printfield{year}}}
+{\textcolor{blue}{\multicitedelim}}
+{\textcolor{blue}{]}\usebibmacro{postnote}}
+
+\renewcommand*{\multicitedelim}{\addsemicolon\space}
 
 % Setting of bibliography
-\renewcommand*{\bibfont}{\small}
+\renewcommand*{\bibfont}{\scriptsize}
+
+% International System of Units
+\AtBeginDocument{\RenewCommandCopy\qty\SI}

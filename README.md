@@ -27,11 +27,9 @@ The Aarhus University LaTeX Beamer theme features a clean and straightforward de
 
 ## 🦾Shortcomings and improvements
 
-- [ ] Replacement of fonts
-- [ ] Reference style
+- [x] Replacement of fonts
+- [x] Reference style
 - [ ] Layout of inserted images
-
-Due to the conflict between **xeLaTeX** and **tikz** package, it is not currently feasible to substitute the main font with AU Passata fonts.
 
 ## 🚨Warning
 

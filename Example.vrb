@@ -12,8 +12,8 @@
               \begin{minted}[breaklines]{latex}
 \RequirePackage{sourcecodepro}
   \end{minted}
-        \item The mathematical font employs \textbf{Euler}.
+        \item The mathematical font employs \textbf{Noto Sans Math}.
               \begin{minted}[breaklines]{latex}
-\RequirePackage[euler-digits]{eulervm}
+\setmathfont{NotoSansMath-Regular}[Path=fonts/]
         \end{minted}
     \end{itemize}
